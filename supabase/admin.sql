@@ -262,9 +262,11 @@ declare
   admin text := public.admin_guard();
   n int;
 begin
+  -- Hiding also counts as checked, even if the entry was already hidden
+  -- (people can choose not to show their entry on the site), so it leaves the review queue.
   update public.graduates set show_in_database = p_show,
          reviewed_at = case when p_show then reviewed_at else now() end
-   where id = any(p_ids) and show_in_database is distinct from p_show;
+   where id = any(p_ids) and (show_in_database is distinct from p_show or not p_show);
   get diagnostics n = row_count;
   perform public.admin_write_log(admin, case when p_show then 'show on site' else 'hide from site' end,
     jsonb_build_object('form', 'graduates', 'ids', to_jsonb(p_ids)));

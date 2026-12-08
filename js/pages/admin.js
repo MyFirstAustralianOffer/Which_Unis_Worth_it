@@ -181,7 +181,7 @@ async function renderReview(panel) {
     <div class="review-list">${data.rows.map((r) => `
       <article class="review-card" data-id="${r.id}">
         <div class="rc-main">
-          <p class="rc-title">${esc(r.course_name || "–")} <span class="muted">· ${esc(uniOf(r))} (${esc(r.graduation_year || "–")})</span></p>
+          <p class="rc-title">${esc(r.course_name || "–")} <span class="muted">· ${esc(uniOf(r))} (${esc(r.graduation_year || "–")})</span>${r.show_in_database === false ? ` <span class="chip chip-grey">Not on the site</span>` : ""}</p>
           <p class="rc-sum">${summaryOf("graduates", r)}</p>
           <p class="rc-flags">${esc(r.flags)}</p>
           <p class="muted rc-meta">#${r.id} · ${esc(r.email || "no email")} · ${r.updated_at ? `updated ${date(r.updated_at)}` : date(r.submitted_at)}</p>
